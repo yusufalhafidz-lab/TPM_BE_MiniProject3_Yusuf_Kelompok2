@@ -17,10 +17,10 @@ export const register = async (req, res, next) => {
       throw new AppError(409, "Email sudah terdaftar");
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, 10); // ngacak pw
     const user = await prisma.user.create({
       data: { name: name.trim(), email: emailBersih, password: passwordHash },
-      select: { id: true, name: true, email: true, createdAt: true }, // password tidak ikut
+      select: { id: true, name: true, email: true, createdAt: true }, 
     });
 
     // Email gagal tidak boleh membatalkan registrasi
@@ -40,6 +40,7 @@ export const register = async (req, res, next) => {
     next(error);
   }
 };
+// yg ini login
 
 export const login = async (req, res, next) => {
   try {

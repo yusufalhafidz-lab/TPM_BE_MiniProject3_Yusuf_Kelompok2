@@ -9,3 +9,6 @@ router.post("/register", authLimiter, validateRegister, register);
 router.post("/login", authLimiter, validateLogin, login);
 
 export default router;
+
+//Ini buat login masoknya. Intinya : login dl, trs terima file, trs validasi, trs controller.
+// Ini juga struktur ai

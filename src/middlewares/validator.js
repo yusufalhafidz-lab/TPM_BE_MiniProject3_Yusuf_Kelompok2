@@ -1,4 +1,4 @@
-// Memeriksa input sebelum sampai ke controller
+// Ngecek input
 import { AppError } from "./errorHandler.js";
 
 export const validateId = (req, res, next) => {
@@ -6,7 +6,7 @@ export const validateId = (req, res, next) => {
   if (!Number.isInteger(id) || id <= 0) {
     return next(new AppError(400, "ID harus berupa angka bulat positif"));
   }
-  req.params.id = id; // ubah dari teks jadi angka
+  req.params.id = id; // teks ke angkak
   next();
 };
 
@@ -15,10 +15,10 @@ const emailValid = (email) => typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^
 export const validateRegister = (req, res, next) => {
   const { name, email, password } = req.body || {};
 
-  if (typeof name !== "string" || name.trim() === "") {
+  if (typeof name !== "string" || name.trim() === "") { // klo kosong nama
     return next(new AppError(400, "name wajib diisi"));
   }
-  if (!emailValid(email)) {
+  if (!emailValid(email)) {   // ngecek email klok ngga valid
     return next(new AppError(400, "email tidak valid"));
   }
   if (typeof password !== "string" || password.length < 8) {
